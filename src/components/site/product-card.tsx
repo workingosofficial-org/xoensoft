@@ -2,13 +2,35 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import type { Product } from "@/data/products";
 import { ProductGlyph } from "./icons";
+import logoXsMeet from "@/assets/logos/logo-xs-meet.png";
+import logoXsWriter from "@/assets/logos/logo-xs-writer.png";
+import logoXsSheet from "@/assets/logos/logo-xs-sheet.png";
+import logoXsPresentation from "@/assets/logos/logo-xs-presentation.png";
+import logoXsOne from "@/assets/logos/logo-xs-one.png";
+
+export const productLogos: Record<string, string> = {
+  "xs-meet": logoXsMeet,
+  "xs-writer": logoXsWriter,
+  "xs-sheets": logoXsSheet,
+  "xs-presentation": logoXsPresentation,
+  "xs-one": logoXsOne,
+};
 
 export function ProductCard({ product, index }: { product: Product; index: number }) {
+  const logo = productLogos[product.slug];
   return (
     <div className="group relative flex h-full flex-col bg-background p-8 transition-colors duration-500 hover:bg-surface">
-      <div className="flex items-start justify-between">
-        <ProductGlyph short={product.short} />
-        <span className="font-mono text-xs text-muted-foreground">
+      <div className="flex items-start justify-between gap-4">
+        {logo ? (
+          <img
+            src={logo}
+            alt={`${product.name} logo`}
+            className="h-11 w-auto max-w-[55%] object-contain object-left"
+          />
+        ) : (
+          <ProductGlyph short={product.short} />
+        )}
+        <span className="shrink-0 font-mono text-xs text-muted-foreground">
           {String(index + 1).padStart(2, "0")}
         </span>
       </div>

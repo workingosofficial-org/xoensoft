@@ -3,7 +3,7 @@ import { products, getProduct, type Platform, platformLabel } from "@/data/produ
 import { Wordmark } from "@/components/site/brand";
 import { Intro } from "@/components/site/intro";
 import { Reveal } from "@/components/site/reveal";
-import { ProductCard } from "@/components/site/product-card";
+import { ProductCard, productLogos } from "@/components/site/product-card";
 import { FeatureGlyph, PlatformIcon } from "@/components/site/icons";
 import { btnGhost, btnPrimary } from "@/components/site/actions";
 import { seo } from "@/lib/seo";
@@ -108,7 +108,14 @@ function Home() {
                   params={{ slug: p.slug }}
                   className="group flex items-center justify-between py-5"
                 >
-                  <span className="text-lg transition-transform duration-500 group-hover:translate-x-2">
+                  <span className="flex items-center gap-3 text-lg transition-transform duration-500 group-hover:translate-x-2">
+                    {productLogos[p.slug] && (
+                      <img
+                        src={productLogos[p.slug]}
+                        alt=""
+                        className="h-6 w-auto object-contain"
+                      />
+                    )}
                     {p.name}
                   </span>
                   <span className="flex items-center gap-4 text-muted-foreground">
