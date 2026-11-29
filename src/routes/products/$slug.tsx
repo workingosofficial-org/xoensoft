@@ -11,13 +11,23 @@ import shotRoom from "@/assets/xs-meet-shot-room.png";
 import shotLanding from "@/assets/xs-meet-shot-landing.png";
 import shotWriterEditor from "@/assets/xs-writer-shot-editor.png";
 import shotSheetEditor from "@/assets/xs-sheet-shot-editor.png";
+import shotPresEditor from "@/assets/xs-presentation-shot-editor.png";
+import xsMeetLogoImg from "@/assets/xs-meet-logo.png";
+import xsMeetMarkImg from "@/assets/xs-meet-mark.png";
+import xsPresLogoImg from "@/assets/xs-presentation-logo.png";
 
 const screenshots = {
   room: shotRoom,
   landing: shotLanding,
   "writer-editor": shotWriterEditor,
   "sheet-editor": shotSheetEditor,
+  "presentation-editor": shotPresEditor,
 } as const;
+
+const productLogos: Record<string, { mark?: string; wordmark?: string }> = {
+  "xs-meet": { mark: xsMeetMarkImg, wordmark: xsMeetLogoImg },
+  "xs-presentation": { wordmark: xsPresLogoImg },
+};
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
@@ -63,6 +73,20 @@ export const Route = createFileRoute("/products/$slug")({
         ],
       };
     }
+    if (p.slug === "xs-presentation") {
+      return {
+        meta: seo(
+          "XS Presentation — Slides & Decks | XOENSOFT",
+          "Discover XS Presentation by XOENSOFT, a presentation platform with professional slide layouts, an AI assistant, presenter mode, transitions, export and sharing.",
+        ),
+        links: [
+          {
+            rel: "canonical",
+            href: "https://xoensoftofficial.pages.dev/products/xs-presentation",
+          },
+        ],
+      };
+    }
     return {
       meta: seo(`${p.name} — ${p.tagline} | XOENSOFT`, p.description),
     };
@@ -77,6 +101,7 @@ function ProductPage() {
   const shot = p.screenshot ? screenshots[p.screenshot] : undefined;
   const shotHost =
     p.webAppUrl && p.webAppUrl.startsWith("http") ? new URL(p.webAppUrl).host : undefined;
+  const logoSrc = p.logo ? productLogos[p.slug]?.[p.logo] : undefined;
   return (
     <>
       <section className="relative overflow-hidden pt-20 pb-16 md:pt-28">
@@ -85,6 +110,14 @@ function ProductPage() {
           <div className="animate-rise flex items-center gap-4">
             <StatusBadge status={p.status} />
           </div>
+          {logoSrc && (
+            <img
+              src={logoSrc}
+              alt={`${p.name} logo`}
+              className="animate-rise mt-8 h-9 w-auto md:h-11"
+              style={{ animationDelay: ".15s" }}
+            />
+          )}
           <p className="eyebrow animate-rise mt-10" style={{ animationDelay: ".1s" }}>
             {p.name} · {p.category}
           </p>

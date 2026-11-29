@@ -19,6 +19,11 @@ import {
   ChartColumn,
   Search,
   Sparkles,
+  Presentation,
+  Palette,
+  Monitor,
+  Play,
+  Share2,
 } from "lucide-react";
 import type { FeatureIcon, Platform } from "@/data/products";
 
@@ -86,6 +91,11 @@ const featureIcons: Record<FeatureIcon, typeof Video> = {
   chart: ChartColumn,
   search: Search,
   sparkles: Sparkles,
+  slides: Presentation,
+  palette: Palette,
+  monitor: Monitor,
+  play: Play,
+  share: Share2,
 };
 
 export function FeatureGlyph({

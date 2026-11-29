@@ -48,7 +48,12 @@ export type FeatureIcon =
   | "sigma"
   | "chart"
   | "search"
-  | "sparkles";
+  | "sparkles"
+  | "slides"
+  | "palette"
+  | "monitor"
+  | "play"
+  | "share";
 export interface Product {
   slug: string;
   name: string;
@@ -69,7 +74,8 @@ export interface Product {
   heroDescription?: string | undefined;
   launchLabel?: string | undefined;
   howItWorks?: Feature[] | undefined;
-  screenshot?: "room" | "landing" | "writer-editor" | "sheet-editor" | undefined;
+  screenshot?:
+    "room" | "landing" | "writer-editor" | "sheet-editor" | "presentation-editor" | undefined;
   logo?: "mark" | "wordmark" | undefined;
   finalCta?: { heading: string; body: string } | undefined;
 }
@@ -130,6 +136,9 @@ const meetUrl = env["VITE_XS_MEET_URL"] || "https://xsmeet-xoensoft-official.pag
 const writerUrl = env["VITE_XS_WRITER_URL"] || "https://xs-writer-xoensoft-official.pages.dev";
 // Official production deployment of the XS Sheet web application.
 const sheetUrl = env["VITE_XS_SHEETS_URL"] || "https://xs-sheet-xoensoft-official.pages.dev";
+// Official production deployment of the XS Presentation web application.
+const presUrl =
+  env["VITE_XS_PRESENTATION_URL"] || "https://xs-presentation-xoensoft-official.pages.dev";
 
 export const products: Product[] = [
   {
@@ -476,35 +485,73 @@ export const products: Product[] = [
     name: "XS Presentation",
     short: "Presentation",
     domain: "Creativity",
-    category: "Presentations",
+    category: "Presentations & slides",
     tagline: "Ideas, presented with presence.",
     description:
-      "Create refined slides with professional layouts, typography, transitions and a distraction-free presenter mode.",
-    status: "in-development",
-    webAppUrl: env["VITE_XS_PRESENTATION_URL"],
-    openLabel: "Open Presentation",
+      "Create refined slides with professional layouts, an AI assistant, transitions and a distraction-free presenter mode — then export or share your deck.",
+    status: "available",
+    webAppUrl: presUrl,
+    openLabel: "Open Web Application",
+    launchLabel: "Open Web Application",
     preview: "slides",
+    heroHeadline: "Ideas, presented with presence.",
+    heroDescription:
+      "Create refined slides with professional layouts, an AI presentation assistant, transitions and presenter mode — then export or share your deck.",
+    screenshot: "presentation-editor",
+    logo: "wordmark",
+    finalCta: {
+      heading: "Ready to present with XS Presentation?",
+      body: "Open the web application and start building your next deck.",
+    },
     sections: [
-      { title: "Slide creation", body: "Compose slides quickly with smart guides and alignment." },
       {
-        title: "Professional layouts",
-        body: "A library of balanced layouts and templates to start from.",
+        title: "Slide Creation & Layouts",
+        body: "Compose slides quickly with a library of balanced layouts and smart alignment.",
+        icon: "slides",
       },
       {
-        title: "Animations and transitions",
-        body: "Restrained motion that guides attention instead of stealing it.",
+        title: "AI Presentation Assistant",
+        body: "Describe your goal or audience and let the assistant help shape your deck.",
+        icon: "sparkles",
       },
       {
-        title: "Presentation mode",
-        body: "Presenter view with notes, timer and next-slide preview.",
+        title: "Presenter Mode & Notes",
+        body: "Present distraction-free with talking points and slide navigation at your fingertips.",
+        icon: "monitor",
+      },
+      {
+        title: "Transitions & Motion",
+        body: "Restrained transitions that guide attention instead of stealing it.",
+        icon: "play",
+      },
+      {
+        title: "Themes & Typography",
+        body: "Professional type and themes — including monospace options — for decks that look sharp.",
+        icon: "palette",
+      },
+      {
+        title: "Export Your Deck",
+        body: "Export presentations when your slides are ready to take anywhere.",
+        icon: "download",
+      },
+      {
+        title: "Share & Collaborate",
+        body: "Share presentations and invite collaborators by email.",
+        icon: "share",
       },
     ],
-    useCases: ["Pitch decks", "Lectures", "Quarterly reviews"],
+    useCases: ["Pitch decks", "Lectures and workshops", "Quarterly reviews", "Team updates"],
     release: {
-      version: "0.5.0",
-      status: "planned",
-      releaseNotes: ["Slide editor", "Templates", "Presenter mode"],
-      builds: planned(["windows", "macos", "web"]),
+      version: "1.0.0",
+      releaseDate: "November 2026",
+      status: "stable",
+      releaseNotes: [
+        "Slide editor with professional layouts",
+        "AI presentation assistant",
+        "Presenter mode with talking points",
+        "Export and sharing",
+      ],
+      builds: withWeb(planned(["windows", "macos", "linux", "android"]), presUrl),
     },
   },
   {
@@ -534,13 +581,13 @@ export const products: Product[] = [
     ],
     useCases: ["Daily planning", "Team sprints", "Personal goals"],
     release: {
-      version: "1.0.0-beta",
-      releaseDate: "2026-11-18",
+      version: "1.0.0",
+      releaseDate: "2026-11-29",
       status: "preview",
       releaseNotes: [
-        "Web app beta with projects, tasks, priorities and due dates",
+        "Web app with projects, tasks, priorities and due dates",
         "Progress dashboard",
-        "Android beta available now — desktop apps in development",
+        "Android 1.0.0 available now — desktop apps in development",
       ],
       builds: withWeb(
         planned(["web", "android", "windows", "macos", "linux"]).map((b) =>
@@ -549,7 +596,7 @@ export const products: Product[] = [
                 ...b,
                 availability: "available" as const,
                 downloadUrl:
-                  "https://github.com/workingosofficial-org/xoensoft/releases/download/v1.0.0-beta/xs-one-1.0.0-beta.apk",
+                  "https://github.com/workingosofficial-org/xoensoft/releases/download/v1.0.0/xs-one-1.0.0.apk",
                 fileSize: "27 MB",
               }
             : b,
