@@ -14,6 +14,11 @@ import {
   Building2,
   Save,
   Lock,
+  Table,
+  Sigma,
+  ChartColumn,
+  Search,
+  Sparkles,
 } from "lucide-react";
 import type { FeatureIcon, Platform } from "@/data/products";
 
@@ -76,6 +81,11 @@ const featureIcons: Record<FeatureIcon, typeof Video> = {
   building: Building2,
   save: Save,
   lock: Lock,
+  grid: Table,
+  sigma: Sigma,
+  chart: ChartColumn,
+  search: Search,
+  sparkles: Sparkles,
 };
 
 export function FeatureGlyph({

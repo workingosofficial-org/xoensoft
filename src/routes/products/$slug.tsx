@@ -10,8 +10,14 @@ import { seo } from "@/lib/seo";
 import shotRoom from "@/assets/xs-meet-shot-room.png";
 import shotLanding from "@/assets/xs-meet-shot-landing.png";
 import shotWriterEditor from "@/assets/xs-writer-shot-editor.png";
+import shotSheetEditor from "@/assets/xs-sheet-shot-editor.png";
 
-const screenshots = { room: shotRoom, landing: shotLanding, editor: shotWriterEditor } as const;
+const screenshots = {
+  room: shotRoom,
+  landing: shotLanding,
+  "writer-editor": shotWriterEditor,
+  "sheet-editor": shotSheetEditor,
+} as const;
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
@@ -43,6 +49,17 @@ export const Route = createFileRoute("/products/$slug")({
         ),
         links: [
           { rel: "canonical", href: "https://xoensoftofficial.pages.dev/products/xs-writer" },
+        ],
+      };
+    }
+    if (p.slug === "xs-sheets") {
+      return {
+        meta: seo(
+          "XS Sheet — Spreadsheets & Data | XOENSOFT",
+          "Discover XS Sheet by XOENSOFT, a powerful spreadsheet and data workspace for organising, editing, and collaborating on information with formulas, charts and export.",
+        ),
+        links: [
+          { rel: "canonical", href: "https://xoensoftofficial.pages.dev/products/xs-sheets" },
         ],
       };
     }

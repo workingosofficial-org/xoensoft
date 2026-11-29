@@ -43,7 +43,12 @@ export type FeatureIcon =
   | "download"
   | "building"
   | "save"
-  | "lock";
+  | "lock"
+  | "grid"
+  | "sigma"
+  | "chart"
+  | "search"
+  | "sparkles";
 export interface Product {
   slug: string;
   name: string;
@@ -64,7 +69,7 @@ export interface Product {
   heroDescription?: string | undefined;
   launchLabel?: string | undefined;
   howItWorks?: Feature[] | undefined;
-  screenshot?: "room" | "landing" | "editor" | undefined;
+  screenshot?: "room" | "landing" | "writer-editor" | "sheet-editor" | undefined;
   logo?: "mark" | "wordmark" | undefined;
   finalCta?: { heading: string; body: string } | undefined;
 }
@@ -123,6 +128,8 @@ const oneUrl = env["VITE_XS_ONE_URL"] || "/one";
 const meetUrl = env["VITE_XS_MEET_URL"] || "https://xsmeet-xoensoft-official.pages.dev";
 // Official production deployment of the XS Writer web application.
 const writerUrl = env["VITE_XS_WRITER_URL"] || "https://xs-writer-xoensoft-official.pages.dev";
+// Official production deployment of the XS Sheet web application.
+const sheetUrl = env["VITE_XS_SHEETS_URL"] || "https://xs-sheet-xoensoft-official.pages.dev";
 
 export const products: Product[] = [
   {
@@ -308,38 +315,76 @@ export const products: Product[] = [
   },
   {
     slug: "xs-sheets",
-    name: "XS Sheets",
-    short: "Sheets",
+    name: "XS Sheet",
+    short: "Sheet",
     domain: "Data",
-    category: "Spreadsheets",
-    tagline: "Numbers, organised beautifully.",
+    category: "Spreadsheets & data",
+    tagline: "Organise data. Run calculations. Share insights.",
     description:
-      "A professional spreadsheet for organising data, running calculations and turning tables into clear charts.",
-    status: "in-development",
-    webAppUrl: env["VITE_XS_SHEETS_URL"],
-    openLabel: "Open Sheets",
+      "A powerful spreadsheet and data workspace for organising, editing, and collaborating on information — with formulas, charts, export and an AI assistant built in.",
+    status: "available",
+    webAppUrl: sheetUrl,
+    openLabel: "Open XS Sheet",
+    launchLabel: "Open XS Sheet",
     preview: "sheets",
+    heroHeadline: "Organise data. Run calculations. Share insights.",
+    heroDescription:
+      "XS Sheet is a powerful spreadsheet and data workspace for organising, editing, and collaborating on information — formulas, charts, exports and an AI assistant in one place.",
+    screenshot: "sheet-editor",
+    finalCta: {
+      heading: "Ready to work with XS Sheet?",
+      body: "Open the spreadsheet workspace and start organising your data.",
+    },
     sections: [
       {
-        title: "Spreadsheet workspace",
-        body: "A fast grid with frozen rows, multiple sheets and precise formatting.",
+        title: "Spreadsheet Grid & Worksheets",
+        body: "A fast grid with multiple worksheets, frozen rows, merged cells and precise formatting.",
+        icon: "grid",
       },
       {
-        title: "Formulas and calculations",
-        body: "Familiar functions for maths, text, dates and lookups.",
+        title: "Formulas & Calculations",
+        body: "A formula bar with familiar functions for sums, lookups, dates and text.",
+        icon: "sigma",
       },
       {
-        title: "Charts and visualisations",
+        title: "Charts & Visualisations",
         body: "Turn any range into a clean chart that updates with your data.",
+        icon: "chart",
       },
-      { title: "Collaboration", body: "Share workbooks and comment on cells with your team." },
+      {
+        title: "CSV, Excel & PDF Export",
+        body: "Export your data as CSV, Excel (.xlsx) or a PDF report.",
+        icon: "download",
+      },
+      {
+        title: "Collaboration & Roles",
+        body: "Share spreadsheets and control access with collaborator roles.",
+        icon: "users",
+      },
+      {
+        title: "Find in Sheet",
+        body: "Search across cells instantly to locate the data you need.",
+        icon: "search",
+      },
+      {
+        title: "AI Assistant",
+        body: "Ask for a formula, report or cleanup and let the assistant do the work.",
+        icon: "sparkles",
+      },
     ],
-    useCases: ["Budgets and forecasts", "Inventory tracking", "Reporting"],
+    useCases: ["Budgets and forecasts", "Inventory tracking", "Reporting", "Data analysis"],
     release: {
-      version: "0.6.0",
-      status: "planned",
-      releaseNotes: ["Grid and formulas", "Charts", "CSV and XLSX import"],
-      builds: planned(["windows", "macos", "linux", "web"]),
+      version: "1.0.0",
+      releaseDate: "November 2026",
+      status: "stable",
+      releaseNotes: [
+        "Spreadsheet grid with multiple worksheets",
+        "Formulas, charts and find-in-sheet",
+        "CSV, Excel and PDF export",
+        "Collaboration with roles",
+        "AI assistant for formulas and reports",
+      ],
+      builds: withWeb(planned(["windows", "macos", "linux", "android"]), sheetUrl),
     },
   },
   {
@@ -359,7 +404,7 @@ export const products: Product[] = [
     heroHeadline: "Create. Edit. Organize. Collaborate.",
     heroDescription:
       "XS Writer is a professional document creation and editing platform designed to simplify document workflows. Create and format documents, organize files, collaborate with authorized users and export your work into multiple formats.",
-    screenshot: "editor",
+    screenshot: "writer-editor",
     finalCta: {
       heading: "Ready to write with XS Writer?",
       body: "Start creating professional documents with XOENSOFT's document platform.",
